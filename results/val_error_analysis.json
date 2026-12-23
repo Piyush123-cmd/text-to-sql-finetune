@@ -1,0 +1,223 @@
+{
+  "split": "val",
+  "num_examples": 678,
+  "exp1_total_errors": 203,
+  "pattern_stats": [
+    {
+      "pattern": "Simple",
+      "count": 266,
+      "base_ex": 71.8,
+      "exp1_ex": 82.71,
+      "delta": 10.9
+    },
+    {
+      "pattern": "Set Ops",
+      "count": 61,
+      "base_ex": 42.62,
+      "exp1_ex": 54.1,
+      "delta": 11.48
+    },
+    {
+      "pattern": "Subquery",
+      "count": 109,
+      "base_ex": 44.04,
+      "exp1_ex": 52.29,
+      "delta": 8.26
+    },
+    {
+      "pattern": "GROUP BY",
+      "count": 170,
+      "base_ex": 61.18,
+      "exp1_ex": 69.41,
+      "delta": 8.24
+    },
+    {
+      "pattern": "JOIN (>=1)",
+      "count": 269,
+      "base_ex": 55.39,
+      "exp1_ex": 59.48,
+      "delta": 4.09
+    },
+    {
+      "pattern": "HAVING",
+      "count": 41,
+      "base_ex": 78.05,
+      "exp1_ex": 70.73,
+      "delta": -7.32
+    },
+    {
+      "pattern": "Multi-JOIN (>=2)",
+      "count": 48,
+      "base_ex": 52.08,
+      "exp1_ex": 39.58,
+      "delta": -12.5
+    }
+  ],
+  "db_stats": [
+    {
+      "db_id": "aircraft",
+      "tables": 5,
+      "fks": 4,
+      "schema_chars": 1131,
+      "n": 46,
+      "base_ex": 67.39,
+      "exp1_ex": 78.26,
+      "errors": 10,
+      "error_share_pct": 4.93
+    },
+    {
+      "db_id": "body_builder",
+      "tables": 2,
+      "fks": 1,
+      "schema_chars": 376,
+      "n": 24,
+      "base_ex": 70.83,
+      "exp1_ex": 95.83,
+      "errors": 1,
+      "error_share_pct": 0.49
+    },
+    {
+      "db_id": "climbing",
+      "tables": 2,
+      "fks": 1,
+      "schema_chars": 375,
+      "n": 40,
+      "base_ex": 80.0,
+      "exp1_ex": 92.5,
+      "errors": 3,
+      "error_share_pct": 1.48
+    },
+    {
+      "db_id": "e_learning",
+      "tables": 6,
+      "fks": 5,
+      "schema_chars": 1385,
+      "n": 82,
+      "base_ex": 76.83,
+      "exp1_ex": 82.93,
+      "errors": 14,
+      "error_share_pct": 6.9
+    },
+    {
+      "db_id": "gas_company",
+      "tables": 3,
+      "fks": 2,
+      "schema_chars": 689,
+      "n": 46,
+      "base_ex": 65.22,
+      "exp1_ex": 69.57,
+      "errors": 14,
+      "error_share_pct": 6.9
+    },
+    {
+      "db_id": "local_govt_mdm",
+      "tables": 8,
+      "fks": 7,
+      "schema_chars": 1599,
+      "n": 14,
+      "base_ex": 57.14,
+      "exp1_ex": 57.14,
+      "errors": 6,
+      "error_share_pct": 2.96
+    },
+    {
+      "db_id": "music_1",
+      "tables": 4,
+      "fks": 5,
+      "schema_chars": 847,
+      "n": 100,
+      "base_ex": 39.0,
+      "exp1_ex": 39.0,
+      "errors": 61,
+      "error_share_pct": 30.05
+    },
+    {
+      "db_id": "protein_institute",
+      "tables": 3,
+      "fks": 2,
+      "schema_chars": 794,
+      "n": 20,
+      "base_ex": 90.0,
+      "exp1_ex": 100.0,
+      "errors": 0,
+      "error_share_pct": 0.0
+    },
+    {
+      "db_id": "race_track",
+      "tables": 2,
+      "fks": 1,
+      "schema_chars": 313,
+      "n": 42,
+      "base_ex": 83.33,
+      "exp1_ex": 100.0,
+      "errors": 0,
+      "error_share_pct": 0.0
+    },
+    {
+      "db_id": "school_player",
+      "tables": 4,
+      "fks": 3,
+      "schema_chars": 879,
+      "n": 40,
+      "base_ex": 72.5,
+      "exp1_ex": 87.5,
+      "errors": 5,
+      "error_share_pct": 2.46
+    },
+    {
+      "db_id": "student_assessment",
+      "tables": 9,
+      "fks": 9,
+      "schema_chars": 1946,
+      "n": 53,
+      "base_ex": 43.4,
+      "exp1_ex": 49.06,
+      "errors": 27,
+      "error_share_pct": 13.3
+    },
+    {
+      "db_id": "theme_gallery",
+      "tables": 3,
+      "fks": 2,
+      "schema_chars": 538,
+      "n": 40,
+      "base_ex": 87.5,
+      "exp1_ex": 82.5,
+      "errors": 7,
+      "error_share_pct": 3.45
+    },
+    {
+      "db_id": "tracking_grants_for_research",
+      "tables": 12,
+      "fks": 11,
+      "schema_chars": 2444,
+      "n": 78,
+      "base_ex": 38.46,
+      "exp1_ex": 37.18,
+      "errors": 49,
+      "error_share_pct": 24.14
+    },
+    {
+      "db_id": "train_station",
+      "tables": 3,
+      "fks": 2,
+      "schema_chars": 561,
+      "n": 23,
+      "base_ex": 52.17,
+      "exp1_ex": 78.26,
+      "errors": 5,
+      "error_share_pct": 2.46
+    },
+    {
+      "db_id": "workshop_paper",
+      "tables": 3,
+      "fks": 2,
+      "schema_chars": 499,
+      "n": 30,
+      "base_ex": 56.67,
+      "exp1_ex": 96.67,
+      "errors": 1,
+      "error_share_pct": 0.49
+    }
+  ]
+}

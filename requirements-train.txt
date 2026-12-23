@@ -1,0 +1,9 @@
+unsloth
+transformers
+trl
+peft
+bitsandbytes
+datasets
+mlflow
+accelerate
+torch
