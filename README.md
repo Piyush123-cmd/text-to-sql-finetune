@@ -22,6 +22,49 @@ Fine-tuned `unsloth/Qwen2.5-3B-Instruct-bnb-4bit` with QLoRA on a **database-dis
 
 ![Spider Validation Error Analysis](results/val_error_analysis.png)
 
+## 📊 Evaluation Results
+
+Evaluated end-to-end on the **Yale Spider** benchmark using Execution Accuracy (EX):
+
+| Experiment / Model | Split | Value Grounding | Strict EX | Col-Order-Insensitive EX |
+|---|---|---|---|---|
+| Zero-shot Baseline (`Qwen2.5-3B`) | Validation | No | 61.80% | — |
+| Exp 1 (QLoRA fine-tuned) | Validation | No | 70.06% | — |
+| Exp 2 (`step_600`, DDL-only) | Validation | No | 70.06% | — |
+| **Exp 2 (`step_600`, + sample values)** | **Validation** | **Yes** | **74.78% (+4.72 pp)** | — |
+| **Final Adapter (`exp2_step600`)** | **Test (1,032 rows, 20 unseen DBs)** | **Yes** | **68.60%** | **70.64%** |
+
+*Adding sample cell values (`--use-values`) directly fixed literal-casing and value-mismatch errors on databases like `music_1`, delivering a **+4.72 pp** validation boost.*
+
+---
+
+## 🤗 Model Weights
+
+The winning QLoRA adapter (`exp2_step600`) is permanently hosted on Hugging Face Hub:
+- **Adapter Repo:** [Piyush123-cmd/text-to-sql-qwen2.5-3b-spider-qlora](https://huggingface.co/Piyush123-cmd/text-to-sql-qwen2.5-3b-spider-qlora)
+
+---
+
+## 🛡️ Read-Only Safety Guard (`sql_guard.py`)
+
+Before any generated or user-edited SQL hits SQLite, `sql_guard.py` validates it strictly:
+- Allows **only read-only** `SELECT` / `WITH` queries.
+- Blocks destructive or mutating statements (`DROP`, `DELETE`, `UPDATE`, `INSERT`, `CREATE`, `ALTER`, etc.) before execution.
+
+---
+
+## 🚀 Run the Live Demo (Zero-Cost Colab)
+
+Since Hugging Face moved Gradio compute Spaces to paid tiers, the interactive UI runs on-demand on a free Colab Tesla T4 GPU:
+
+```bash
+!git clone [https://github.com/Piyush123-cmd/text-to-sql-finetune.git](https://github.com/Piyush123-cmd/text-to-sql-finetune.git)
+%cd /content/text-to-sql-finetune
+!pip install -q -r requirements-train.txt gradio
+!sed -i 's/demo.launch(/demo.launch(share=True, /' app/app.py
+!USE_MODEL=1 ADAPTER_ID=Piyush123-cmd/text-to-sql-qwen2.5-3b-spider-qlora python app/app.py
+
+
 ## Engineering & Error Analysis Findings
 
 1. **Lowest `val_loss` != Highest Execution Accuracy (EX):**
