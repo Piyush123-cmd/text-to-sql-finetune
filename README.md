@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/912e7200-31f5-48b4-befe-2ece104b40f6
+
 # Text-to-SQL with Qwen2.5-3B-Instruct (QLoRA on Yale Spider)
 
 Fine-tuned `unsloth/Qwen2.5-3B-Instruct-bnb-4bit` with QLoRA on a **database-disjoint** split of Yale Spider, paired with a 4-layer read-only SQLite safety guard, MLflow experiment tracking, and a Gradio 6 web demo.
